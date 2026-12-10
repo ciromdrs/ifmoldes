@@ -4,19 +4,58 @@ import 'package:ifmoldes/components/form_medidas.dart';
 import 'package:ifmoldes/components/back_bar.dart';
 import 'package:ifmoldes/components/parte_molde.dart';
 
-import 'package:ifmoldes/molde.dart';
+import 'package:ifmoldes/models.dart';
+import 'package:ifmoldes/repository.dart';
 
-class PatternScreen extends StatelessWidget {
+class PatternScreen extends StatefulWidget {
   final Molde molde;
-  final Map<String, TextEditingController> controllers = {};
+  final DataRepository repository;
 
-  PatternScreen(this.molde, {super.key});
+  const PatternScreen(this.molde, this.repository, {super.key});
+
+  State<PatternScreen> createState() => PatternScreenState();
+}
+
+class PatternScreenState extends State<PatternScreen> {
+  final Map<String, TextEditingController> controllers = {};
+  late Molde molde;
+  final List<Map<String, dynamic>> partes = [];
+  late DataRepository repository;
+
+  @override
+  initState() {
+    super.initState();
+    definirPartes();
+  }
+
+  void definirPartes() async {
+    final List<Parte> parteObjetos = await repository.partesDoMolde(molde.id);
+    final List<Map<String, dynamic>> pares = [];
+
+    for (final objeto in parteObjetos) {
+      final List<Passo> passos = await repository.passosDaParte(objeto.id);
+      pares.add({
+        'parte': objeto,
+        'passos': passos
+      });
+    }
+    
+    if (!mounted) {
+      return;
+    }
+
+    setState(() {
+      for (final par in pares) {
+        partes.add(par);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final backBar = BackBar(title: molde.modelo, context: context);
-    final parteWidgets = molde.partes
-        .map((parte) => ParteWidget(parte, molde.tabelaPadrao, controllers))
+    final parteWidgets = partes
+        .map((objeto) => ParteWidget(objeto['parte'], molde.medidasPadrao, controllers, repository, objeto['passos']))
         .toList();
 
     return Scaffold(
@@ -31,7 +70,7 @@ class PatternScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
               ),
               clipBehavior: Clip.antiAlias,
-              child: FormMedidas(molde.tabelaPadrao, controllers),
+              child: FormMedidas(molde.medidasPadrao, controllers),
             ),
             ...parteWidgets.map(
               (parte) => Padding(

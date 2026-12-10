@@ -1,29 +1,33 @@
 import 'package:ifmoldes/medidas.dart';
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:ifmoldes/dao.dart';
+import 'package:ifmoldes/medidas.dart';
 import 'dart:convert';
 
+part 'models.g.dart';
+
 /// Model para TabelaDeMedidas.
-// class TabelaDeMedidasModel {
-//   String nome;
-//   final TabelaDeMedidas tabela;
-//   final DateTime dataCriacao;
-//   DateTime ultimaModificacao;
+class TabelaDeMedidasModel {
+  String nome;
+  final TabelaDeMedidas tabela;
+  final DateTime dataCriacao;
+  DateTime ultimaModificacao;
 
-//   TabelaDeMedidasModel({
-//     required this.nome,
-//     required this.tabela,
-//     required this.dataCriacao,
-//     required this.ultimaModificacao,
-//   });
-// }
+  TabelaDeMedidasModel({
+    required this.nome,
+    required this.tabela,
+    required this.dataCriacao,
+    required this.ultimaModificacao,
+  });
+}
 
-class MedidasConverter extends TypeConverter<Map<String, double>, String> {
+class MedidasConverter extends TypeConverter<TabelaDeMedidas, String> {
   const MedidasConverter();
 
   @override
-  Map<String, double> fromSql(String fromDb) {
-    return json.decode(fromDb) as Map<String, double>;
+  TabelaDeMedidas fromSql(String fromDb) {
+    return TabelaDeMedidas(json.decode(fromDb) as Map<String, double>);
   }
 
   @override
@@ -33,7 +37,7 @@ class MedidasConverter extends TypeConverter<Map<String, double>, String> {
 }
 
 class TabelasDeMedidas extends Table {
-  IntColumn      get id                => integer().autoIncrement()();
+  IntColumn      get id                => integer()();
   TextColumn     get nome              => text().withLength(max: 80)();
   DateTimeColumn get dataCriacao       => dateTime().withDefault(currentDateAndTime)();
   DateTimeColumn get ultimaModificacao => dateTime()();
@@ -44,7 +48,7 @@ class TabelasDeMedidas extends Table {
 }
 
 class Moldes extends Table {
-  IntColumn  get id            => integer().autoIncrement()();
+  IntColumn  get id            => integer()();
   TextColumn get modelo        => text().withLength(max: 80)();
   TextColumn get modelista     => text().withLength(max: 80)();
   TextColumn get referencia    => text().withLength(max: 12)();
@@ -56,7 +60,7 @@ class Moldes extends Table {
 }
 
 class Partes extends Table {
-  IntColumn get id => integer().autoIncrement()();
+  IntColumn get id => integer()();
   TextColumn get nome => text().withLength(max: 80)();
   IntColumn get quantidadeCortes => integer()();
   TextColumn get imagem => text()(); // Coluna para salvar URL de imagem
@@ -67,9 +71,9 @@ class Partes extends Table {
 }
 
 class Passos extends Table {
-  IntColumn  get id         => integer().autoIncrement()();
+  IntColumn  get id         => integer()();
   TextColumn get descricao  => text()();
-  IntColumn  get medida     => integer()();
+  TextColumn get medida     => text()();
   RealColumn get divisor    => real()();
   RealColumn get incremento => real()();
   IntColumn  get parte      => integer().references(Partes, #id)();
@@ -78,7 +82,7 @@ class Passos extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
-@DriftDatabase(tables: [TabelasDeMedidas, Moldes, Partes, Passos])
+@DriftDatabase(tables: [TabelasDeMedidas, Moldes, Partes, Passos], daos: [DataAccessor])
 class Database extends _$Database {
   Database(super.e);
 

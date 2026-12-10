@@ -1,0 +1,9 @@
+# Código gerado pelo Gemini
+
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          # Habilita suporte para geração compatível com Web
+          generate_connect_constructor: true

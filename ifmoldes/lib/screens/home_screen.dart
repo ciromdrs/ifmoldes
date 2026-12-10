@@ -1,11 +1,13 @@
 import 'package:diacritic/diacritic.dart';
 import 'package:flutter/material.dart';
+import 'package:drift_flutter/drift_flutter.dart';
 
 import 'package:ifmoldes/components/pattern_card.dart';
 import 'package:ifmoldes/data/medidas.dart';
 import 'package:ifmoldes/data/moldes.dart';
 import 'package:ifmoldes/models.dart';
-import 'package:ifmoldes/molde.dart';
+import 'package:ifmoldes/dao.dart';
+import 'package:ifmoldes/repository.dart';
 import 'package:ifmoldes/screens/medida_screen.dart';
 import 'package:ifmoldes/screens/pattern_screen.dart';
 import 'package:ifmoldes/screens/sobre_screen.dart';
@@ -20,19 +22,43 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   // Controle de estado e navegação
+  final Database db = Database(driftDatabase(name: 'ifmoldes', web: DriftWebOptions(
+    sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+    driftWorker: Uri.parse('drift_worker.js')
+  )));
+  late DataRepository repository;
+
   int navbarIndex = 0;
-  late List<Molde> moldes;
+  final List<Molde> moldes = [];
   late List<TabelaDeMedidasModel> medidas;
   String searchBarQuery = '';
+
+  @override
+  initState() {
+    super.initState();
+    repository = DataRepository(db.dataAccessor);
+    obterMoldes();
+  }
+
+  void obterMoldes() async {
+    final List<Molde> moldesObtidos = await repository.obterMoldes();
+
+    if (!mounted) {
+      return;
+    }
+
+    setState(() {
+      for (final molde in moldesObtidos) {
+        moldes.add(molde);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     const toolbarBaseHeight = 56.0;
     const toolbarBottomPadding = 8.0;
     final theme = Theme.of(context);
-
-    // TODO: Adicionar moldes carregados do banco
-    moldes = moldesExemplo;
 
     // TODO: Adicionar medidas carregadas do banco
     medidas = tabelaModelsExemplo;
@@ -100,6 +126,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final GridMoldes gridMoldes = GridMoldes(
       moldes: moldes,
       query: searchBarQuery,
+      repository: repository
     );
     return (body: gridMoldes, fab: null);
   }
@@ -156,8 +183,9 @@ class _HomeScreenState extends State<HomeScreen> {
 class GridMoldes extends StatelessWidget {
   final List<Molde> moldes;
   final String query;
+  final DataRepository repository;
 
-  const new({super.key, required this.moldes, required this.query});
+  const new({super.key, required this.moldes, required this.query, required this.repository});
 
   @override
   Widget build(BuildContext context) {
@@ -181,7 +209,7 @@ class GridMoldes extends StatelessWidget {
                 // Navegação para a PatternScreen passando o nome da categoria
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => PatternScreen(e)),
+                  MaterialPageRoute(builder: (context) => PatternScreen(e, repository)),
                 );
               },
             ),

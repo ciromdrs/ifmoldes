@@ -1,0 +1,21 @@
+import 'package:drift/drift.dart';
+import 'package:ifmoldes/models.dart';
+
+part 'dao.g.dart';
+
+@DriftAccessor(tables: [TabelasDeMedidas, Moldes, Partes, Passos])
+class DataAccessor extends DatabaseAccessor<Database> with _$DataAccessorMixin {
+  DataAccessor(super.db);
+
+  Future<List<Molde>> obterMoldes() async {
+    return (select(moldes)).get();
+  }
+
+  Future<List<Parte>> partesDoMolde(int moldeId) async {
+    return (select(partes)..where((tbl) => tbl.molde.equals(moldeId))).get();
+  }
+
+  Future<List<Passo>> passosDaParte(int parteId) async {
+    return (select(passos)..where((tbl) => tbl.parte.equals(parteId))).get();
+  }
+}

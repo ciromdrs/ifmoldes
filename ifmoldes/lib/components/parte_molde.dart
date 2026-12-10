@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ifmoldes/medidas.dart';
-import 'package:ifmoldes/molde.dart';
+import 'package:ifmoldes/models.dart';
+import 'package:ifmoldes/repository.dart';
 
 class ParteWidget extends StatefulWidget {
   final Parte parte;
@@ -9,10 +10,16 @@ class ParteWidget extends StatefulWidget {
 
   final Map<String, TextEditingController> controllers;
 
+  final DataRepository repository;
+
+  final List<Passo> passos;
+
   const ParteWidget(
     this.parte,
     this.tabelaDeMedidas,
-    this.controllers, {
+    this.controllers,
+    this.repository,
+    this.passos, {
     super.key,
   });
 
@@ -24,6 +31,8 @@ class _ParteWidgetState extends State<ParteWidget> {
   late Parte parte;
   late TabelaDeMedidas tabelaDeMedidas;
   late Map<String, TextEditingController> controllers;
+  late DataRepository repository;
+  late List<Passo> passos;
 
   @override
   initState() {
@@ -31,6 +40,8 @@ class _ParteWidgetState extends State<ParteWidget> {
     parte = widget.parte;
     tabelaDeMedidas = widget.tabelaDeMedidas;
     controllers = Map.from(widget.controllers);
+    repository = widget.repository;
+    passos = widget.passos;
 
     for (final pair in controllers.entries) {
       pair.value.addListener(() {
@@ -83,7 +94,7 @@ class _ParteWidgetState extends State<ParteWidget> {
                       color: theme.colorScheme.onTertiary,
                     ),
                     Text(
-                      'x${parte.quantidade}',
+                      'x${parte.quantidadeCortes}',
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: theme.colorScheme.onTertiary,
                       ),
@@ -109,14 +120,14 @@ class _ParteWidgetState extends State<ParteWidget> {
                     endIndent: 8, // The right padding (endIndent) of the divider
                   );
                 },
-                itemCount: parte.passos.length,
+                itemCount: passos.length,
                 itemBuilder: (context, index) => Container(
                   decoration: BoxDecoration(
                     color: theme.colorScheme.surfaceContainer,
                     borderRadius: BorderRadius.all(Radius.circular(4)),
                   ),
                   child: PassoWidget(
-                    passo: parte.passos[index],
+                    passo: passos[index],
                     ordem: index + 1,
                     tabelaDeMedidas: tabelaDeMedidas,
                   ),
@@ -197,6 +208,13 @@ class CalculoWidget extends StatelessWidget {
 
   const CalculoWidget(this.passo, this.tabelaDeMedidas, {super.key});
 
+  double? medidaProporcional(TabelaDeMedidas tabela, Passo passo) {
+    if (tabela.map[passo.medida] == null) {
+      return null;
+    }
+    return (tabela.map[passo.medida] ?? 0) / passo.divisor + passo.incremento;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -206,7 +224,7 @@ class CalculoWidget extends StatelessWidget {
     // Medida de referência
     if (passo.medida != null) {
       // Nunca será null aqui, mas somos obrigados a colocar o valor padrão
-      calculo += passo.medida ?? '';
+      calculo += passo.medida.toString() ?? '';
     }
     // Divisor
     if (passo.divisor != 1) {
@@ -254,7 +272,7 @@ class CalculoWidget extends StatelessWidget {
           ),
           padding: paddingVertical + EdgeInsets.symmetric(horizontal: 8),
           child: Text(
-            '${passo.medidaProporcional(tabelaDeMedidas) ?? 0}cm',
+            '${medidaProporcional(tabelaDeMedidas, passo) ?? 0}cm',
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onPrimary,
             ),
