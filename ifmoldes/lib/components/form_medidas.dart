@@ -3,7 +3,7 @@ import 'package:diacritic/diacritic.dart';
 
 import 'package:ifmoldes/medidas.dart';
 import 'package:ifmoldes/data/medidas.dart';
-import 'package:ifmoldes/models.dart';
+import 'package:ifmoldes/database/app_database.dart';
 
 class FormMedidas extends StatefulWidget {
   final TabelaDeMedidas tabelaPadrao;

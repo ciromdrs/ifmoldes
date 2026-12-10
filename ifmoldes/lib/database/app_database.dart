@@ -1,11 +1,11 @@
 import 'package:ifmoldes/medidas.dart';
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
-import 'package:ifmoldes/dao.dart';
+import 'package:ifmoldes/database/daos/ifmoldes_dao.dart';
 import 'package:ifmoldes/medidas.dart';
 import 'dart:convert';
 
-part 'models.g.dart';
+part 'app_database.g.dart';
 
 /// Model para TabelaDeMedidas.
 class TabelaDeMedidasModel {

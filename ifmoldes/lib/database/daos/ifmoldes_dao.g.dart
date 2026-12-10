@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'dao.dart';
+part of 'ifmoldes_dao.dart';
 
 // ignore_for_file: type=lint
 mixin _$DataAccessorMixin on DatabaseAccessor<Database> {

@@ -1,5 +1,5 @@
-import 'package:ifmoldes/models.dart';
-import 'package:ifmoldes/dao.dart';
+import 'package:ifmoldes/database/app_database.dart';
+import 'package:ifmoldes/database/daos/ifmoldes_dao.dart';
 
 class DataRepository {
   final DataAccessor _dao;

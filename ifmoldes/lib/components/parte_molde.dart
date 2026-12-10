@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ifmoldes/medidas.dart';
-import 'package:ifmoldes/models.dart';
-import 'package:ifmoldes/repository.dart';
+import 'package:ifmoldes/database/app_database.dart';
+import 'package:ifmoldes/repositories/ifmoldes_repository.dart';
 
 class ParteWidget extends StatefulWidget {
   final Parte parte;

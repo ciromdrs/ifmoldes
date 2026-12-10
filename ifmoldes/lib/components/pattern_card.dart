@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 // import 'package:ifmoldes/molde.dart';
-import 'package:ifmoldes/models.dart';
+import 'package:ifmoldes/database/app_database.dart';
 
 // WIDGET AUXILIAR (Caixa clicável com animação de encolher ao toque)
 class AnimatedPatternCard extends StatefulWidget {

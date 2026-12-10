@@ -1,7 +1,7 @@
 import 'package:drift/drift.dart';
-import 'package:ifmoldes/models.dart';
+import 'package:ifmoldes/database/app_database.dart';
 
-part 'dao.g.dart';
+part 'ifmoldes_dao.g.dart';
 
 @DriftAccessor(tables: [TabelasDeMedidas, Moldes, Partes, Passos])
 class DataAccessor extends DatabaseAccessor<Database> with _$DataAccessorMixin {

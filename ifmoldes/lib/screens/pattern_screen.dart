@@ -4,8 +4,8 @@ import 'package:ifmoldes/components/form_medidas.dart';
 import 'package:ifmoldes/components/back_bar.dart';
 import 'package:ifmoldes/components/parte_molde.dart';
 
-import 'package:ifmoldes/models.dart';
-import 'package:ifmoldes/repository.dart';
+import 'package:ifmoldes/database/app_database.dart';
+import 'package:ifmoldes/repositories/ifmoldes_repository.dart';
 
 class PatternScreen extends StatefulWidget {
   final Molde molde;

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:ifmoldes/components/back_bar.dart';
-import 'package:ifmoldes/models.dart';
+import 'package:ifmoldes/database/app_database.dart';
 import 'package:ifmoldes/medidas.dart';
 
 class MedidaScreen extends StatefulWidget {
