@@ -18,4 +18,8 @@ class DataAccessor extends DatabaseAccessor<Database> with _$DataAccessorMixin {
   Future<List<Passo>> passosDaParte(int parteId) async {
     return (select(passos)..where((tbl) => tbl.parte.equals(parteId))).get();
   }
+
+  Future<int> insertMolde(MoldesCompanion entry) async {
+    return into(moldes).insert(entry);
+  }
 }

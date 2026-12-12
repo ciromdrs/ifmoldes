@@ -27,7 +27,12 @@ class MedidasConverter extends TypeConverter<TabelaDeMedidas, String> {
 
   @override
   TabelaDeMedidas fromSql(String fromDb) {
-    return TabelaDeMedidas(json.decode(fromDb) as Map<String, double>);
+    final decoded = json.decode(fromDb) as Map;
+    final map = <String, double>{
+      for (final entry in decoded.entries)
+        entry.key.toString(): (entry.value as num).toDouble()
+    };
+    return TabelaDeMedidas(map);
   }
 
   @override

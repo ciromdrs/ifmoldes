@@ -1,6 +1,7 @@
 import 'package:diacritic/diacritic.dart';
 import 'package:flutter/material.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:drift/drift.dart';
 
 import 'package:ifmoldes/components/pattern_card.dart';
 import 'package:ifmoldes/data/medidas.dart';
@@ -37,10 +38,27 @@ class _HomeScreenState extends State<HomeScreen> {
   initState() {
     super.initState();
     repository = DataRepository(db.dataAccessor);
-    obterMoldes();
+
+    // Inserir os moldes de moldesExemplo no banco de dados
+    inserirMoldesExemplo()
+
+    // Adicionar os moldes salvos no banco à variável moldes
+    .then((_) => obterMoldes());
   }
 
-  void obterMoldes() async {
+  Future<void> inserirMoldesExemplo() async {
+    for (final molde in moldesExemplo) {
+      await repository.insertMolde(MoldesCompanion(
+        modelo:        Value(molde.modelo),
+        modelista:     Value(molde.modelista),
+        referencia:    Value(molde.referencia),
+        imagem:        Value(molde.imagem),
+        medidasPadrao: Value(molde.tabelaPadrao),
+      ));
+    }
+  }
+
+  Future<void> obterMoldes() async {
     final List<Molde> moldesObtidos = await repository.obterMoldes();
 
     if (!mounted) {
@@ -48,6 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     setState(() {
+      moldes.clear();
       for (final molde in moldesObtidos) {
         moldes.add(molde);
       }

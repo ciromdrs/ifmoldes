@@ -4,7 +4,8 @@ import 'package:ifmoldes/medidas.dart';
 ///
 /// Guarda informações como nome e referência do modelo e a lista de partes
 /// que o compõem.
-class Molde {
+/// Serve como base para inserção de linhas no banco de dados
+class MoldeBase {
   /// Nome do tipo de peça representado pelo molde. Ex.: Saia reta.
   String modelo;
 
@@ -26,7 +27,7 @@ class Molde {
   // TODO: Adicionar data de criação e última modificação
 
   /// Cria uma instância de [Molde].
-  Molde({
+  MoldeBase({
     required this.modelo,
     required this.modelista,
     required this.referencia,

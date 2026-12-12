@@ -1,8 +1,8 @@
 import 'package:ifmoldes/molde.dart';
 import 'package:ifmoldes/medidas.dart';
 
-final List<Molde> moldesExemplo = [
-  Molde(
+final List<MoldeBase> moldesExemplo = [
+  MoldeBase(
     modelo: 'Saia Reta',
     modelista: "Edson Bottini",
     referencia: "S2020",
@@ -101,7 +101,7 @@ final List<Molde> moldesExemplo = [
       ),
     ],
   ),
-Molde(
+MoldeBase(
     modelo: 'Calça Jeans',
     modelista: "Ana Silva",
     referencia: "C2020",
@@ -125,7 +125,7 @@ Molde(
       ),
     ],
   ),
-Molde(
+MoldeBase(
     modelo: 'Camiseta',
     modelista: "Bruno Souza",
     referencia: "C2020",
@@ -148,7 +148,7 @@ Molde(
       ),
     ],
   ),
-Molde(
+MoldeBase(
     modelo: 'Vestido',
     modelista: "Carla Santos",
     referencia: "V2020",
@@ -172,7 +172,7 @@ Molde(
       ),
     ],
   ),
-Molde(
+MoldeBase(
     modelo: 'Short',
     modelista: "Daniel Araújo",
     referencia: "S2020",

@@ -7,7 +7,7 @@ class DataRepository {
   DataRepository(this._dao);
 
   Future<List<Molde>> obterMoldes() {
-    return  _dao.obterMoldes();
+    return _dao.obterMoldes();
   }
 
   Future<List<Parte>> partesDoMolde(int moldeId) {
@@ -16,5 +16,9 @@ class DataRepository {
 
   Future<List<Passo>> passosDaParte(int parteId) {
     return _dao.passosDaParte(parteId);
+  }
+
+  Future<int> insertMolde(MoldesCompanion entry) {
+    return _dao.insertMolde(entry);
   }
 }
