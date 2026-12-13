@@ -13,6 +13,7 @@ class PatternScreen extends StatefulWidget {
 
   const PatternScreen(this.molde, this.repository, {super.key});
 
+  @override
   State<PatternScreen> createState() => PatternScreenState();
 }
 
@@ -25,6 +26,8 @@ class PatternScreenState extends State<PatternScreen> {
   @override
   initState() {
     super.initState();
+    molde = widget.molde;
+    repository = widget.repository;
     definirPartes();
   }
 
