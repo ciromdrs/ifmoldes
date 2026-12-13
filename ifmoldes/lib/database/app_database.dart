@@ -3,6 +3,7 @@ import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:ifmoldes/database/daos/ifmoldes_dao.dart';
 import 'package:ifmoldes/medidas.dart';
+import 'package:ifmoldes/data/moldes.dart';
 import 'dart:convert';
 
 part 'app_database.g.dart';
@@ -90,6 +91,29 @@ class Passos extends Table {
 @DriftDatabase(tables: [TabelasDeMedidas, Moldes, Partes, Passos], daos: [DataAccessor])
 class Database extends _$Database {
   Database(super.e);
+
+  @override
+  MigrationStrategy get migration {
+    return MigrationStrategy(
+      beforeOpen: (OpeningDetails details) async {
+        if (!details.wasCreated) {
+          return;
+        }
+
+        for (final molde in moldesExemplo) {
+          final entry = MoldesCompanion(
+            modelo:        Value(molde.modelo),
+            modelista:     Value(molde.modelista),
+            referencia:    Value(molde.referencia),
+            imagem:        Value(molde.imagem),
+            medidasPadrao: Value(molde.tabelaPadrao),
+          );
+
+          await into(moldes).insert(entry);
+        }
+      }
+    );
+  }
 
   @override
   int get schemaVersion => 1;

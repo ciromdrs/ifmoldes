@@ -40,23 +40,24 @@ class _HomeScreenState extends State<HomeScreen> {
     repository = DataRepository(db.dataAccessor);
 
     // Inserir os moldes de moldesExemplo no banco de dados
-    inserirMoldesExemplo()
+    // inserirMoldesExemplo()
 
     // Adicionar os moldes salvos no banco à variável moldes
-    .then((_) => obterMoldes());
+    // .then((_) => obterMoldes());
+    obterMoldes();
   }
 
-  Future<void> inserirMoldesExemplo() async {
-    for (final molde in moldesExemplo) {
-      await repository.insertMolde(MoldesCompanion(
-        modelo:        Value(molde.modelo),
-        modelista:     Value(molde.modelista),
-        referencia:    Value(molde.referencia),
-        imagem:        Value(molde.imagem),
-        medidasPadrao: Value(molde.tabelaPadrao),
-      ));
-    }
-  }
+  // Future<void> inserirMoldesExemplo() async {
+  //   for (final molde in moldesExemplo) {
+  //     await repository.insertMolde(MoldesCompanion(
+  //       modelo:        Value(molde.modelo),
+  //       modelista:     Value(molde.modelista),
+  //       referencia:    Value(molde.referencia),
+  //       imagem:        Value(molde.imagem),
+  //       medidasPadrao: Value(molde.tabelaPadrao),
+  //     ));
+  //   }
+  // }
 
   Future<void> obterMoldes() async {
     final List<Molde> moldesObtidos = await repository.obterMoldes();
