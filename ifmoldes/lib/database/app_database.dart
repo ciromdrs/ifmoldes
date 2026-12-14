@@ -96,9 +96,9 @@ class Passos extends Table {
 }
 
 /// Classe para instanciação do banco de dados
-@DriftDatabase(tables: [TabelasDeMedidas, Moldes, Partes, Passos], daos: [DataAccessor])
-class Database extends _$Database {
-  Database(super.e);
+@DriftDatabase(tables: [TabelasDeMedidas, Moldes, Partes, Passos], daos: [IFMoldesDAO])
+class AppDatabase extends _$AppDatabase {
+  AppDatabase(super.e);
 
   // Comandos para migrações (criação, atualização, etc.)
   @override

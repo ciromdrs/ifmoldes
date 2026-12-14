@@ -3,7 +3,7 @@ import 'package:ifmoldes/database/daos/ifmoldes_dao.dart';
 
 /// Repositório que concentra métodos de operação no banco de dados implementadas no DAO
 class DataRepository {
-  final DataAccessor _dao;
+  final IFMoldesDAO _dao;
 
   DataRepository(this._dao);
 

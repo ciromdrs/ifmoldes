@@ -23,7 +23,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   // Controle de estado e navegação
-  final Database db = Database(driftDatabase(name: 'ifmoldes', web: DriftWebOptions(
+  final AppDatabase db = AppDatabase(driftDatabase(name: 'ifmoldes', web: DriftWebOptions(
     sqlite3Wasm: Uri.parse('sqlite3.wasm'),
     driftWorker: Uri.parse('drift_worker.js')
   )));
@@ -37,7 +37,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   initState() {
     super.initState();
-    repository = DataRepository(db.dataAccessor);
+    repository = DataRepository(db.iFMoldesDAO);
 
     // Inserir os moldes de moldesExemplo no banco de dados
     // inserirMoldesExemplo()

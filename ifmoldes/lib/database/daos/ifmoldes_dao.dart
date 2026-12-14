@@ -5,8 +5,8 @@ part 'ifmoldes_dao.g.dart';
 
 /// Classe para utilização do DAO (Data Access Object)
 @DriftAccessor(tables: [TabelasDeMedidas, Moldes, Partes, Passos])
-class DataAccessor extends DatabaseAccessor<Database> with _$DataAccessorMixin {
-  DataAccessor(super.db);
+class IFMoldesDAO extends DatabaseAccessor<AppDatabase> with _$IFMoldesDAOMixin {
+  IFMoldesDAO(super.db);
 
   Future<List<Molde>> obterMoldes() async {
     return (select(moldes)).get();

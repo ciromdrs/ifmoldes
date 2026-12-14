@@ -1510,17 +1510,17 @@ class PassosCompanion extends UpdateCompanion<Passo> {
   }
 }
 
-abstract class _$Database extends GeneratedDatabase {
-  _$Database(QueryExecutor e) : super(e);
-  _$Database.connect(DatabaseConnection c) : super.connect(c);
-  $DatabaseManager get managers => $DatabaseManager(this);
+abstract class _$AppDatabase extends GeneratedDatabase {
+  _$AppDatabase(QueryExecutor e) : super(e);
+  _$AppDatabase.connect(DatabaseConnection c) : super.connect(c);
+  $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $TabelasDeMedidasTable tabelasDeMedidas = $TabelasDeMedidasTable(
     this,
   );
   late final $MoldesTable moldes = $MoldesTable(this);
   late final $PartesTable partes = $PartesTable(this);
   late final $PassosTable passos = $PassosTable(this);
-  late final DataAccessor dataAccessor = DataAccessor(this as Database);
+  late final IFMoldesDAO iFMoldesDAO = IFMoldesDAO(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1551,7 +1551,7 @@ typedef $$TabelasDeMedidasTableUpdateCompanionBuilder =
     });
 
 class $$TabelasDeMedidasTableFilterComposer
-    extends Composer<_$Database, $TabelasDeMedidasTable> {
+    extends Composer<_$AppDatabase, $TabelasDeMedidasTable> {
   $$TabelasDeMedidasTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -1587,7 +1587,7 @@ class $$TabelasDeMedidasTableFilterComposer
 }
 
 class $$TabelasDeMedidasTableOrderingComposer
-    extends Composer<_$Database, $TabelasDeMedidasTable> {
+    extends Composer<_$AppDatabase, $TabelasDeMedidasTable> {
   $$TabelasDeMedidasTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -1622,7 +1622,7 @@ class $$TabelasDeMedidasTableOrderingComposer
 }
 
 class $$TabelasDeMedidasTableAnnotationComposer
-    extends Composer<_$Database, $TabelasDeMedidasTable> {
+    extends Composer<_$AppDatabase, $TabelasDeMedidasTable> {
   $$TabelasDeMedidasTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -1653,7 +1653,7 @@ class $$TabelasDeMedidasTableAnnotationComposer
 class $$TabelasDeMedidasTableTableManager
     extends
         RootTableManager<
-          _$Database,
+          _$AppDatabase,
           $TabelasDeMedidasTable,
           TabelasDeMedida,
           $$TabelasDeMedidasTableFilterComposer,
@@ -1663,13 +1663,17 @@ class $$TabelasDeMedidasTableTableManager
           $$TabelasDeMedidasTableUpdateCompanionBuilder,
           (
             TabelasDeMedida,
-            BaseReferences<_$Database, $TabelasDeMedidasTable, TabelasDeMedida>,
+            BaseReferences<
+              _$AppDatabase,
+              $TabelasDeMedidasTable,
+              TabelasDeMedida
+            >,
           ),
           TabelasDeMedida,
           PrefetchHooks Function()
         > {
   $$TabelasDeMedidasTableTableManager(
-    _$Database db,
+    _$AppDatabase db,
     $TabelasDeMedidasTable table,
   ) : super(
         TableManagerState(
@@ -1714,7 +1718,7 @@ class $$TabelasDeMedidasTableTableManager
                 (e) => (
                   e.readTable<$TabelasDeMedidasTable, TabelasDeMedida>(table),
                   BaseReferences<
-                    _$Database,
+                    _$AppDatabase,
                     $TabelasDeMedidasTable,
                     TabelasDeMedida
                   >(db, table, e),
@@ -1728,7 +1732,7 @@ class $$TabelasDeMedidasTableTableManager
 
 typedef $$TabelasDeMedidasTableProcessedTableManager =
     ProcessedTableManager<
-      _$Database,
+      _$AppDatabase,
       $TabelasDeMedidasTable,
       TabelasDeMedida,
       $$TabelasDeMedidasTableFilterComposer,
@@ -1738,7 +1742,7 @@ typedef $$TabelasDeMedidasTableProcessedTableManager =
       $$TabelasDeMedidasTableUpdateCompanionBuilder,
       (
         TabelasDeMedida,
-        BaseReferences<_$Database, $TabelasDeMedidasTable, TabelasDeMedida>,
+        BaseReferences<_$AppDatabase, $TabelasDeMedidasTable, TabelasDeMedida>,
       ),
       TabelasDeMedida,
       PrefetchHooks Function()
@@ -1761,11 +1765,11 @@ typedef $$MoldesTableUpdateCompanionBuilder = MoldesCompanion Function({
 });
 
 final class $$MoldesTableReferences
-    extends BaseReferences<_$Database, $MoldesTable, Molde> {
+    extends BaseReferences<_$AppDatabase, $MoldesTable, Molde> {
   $$MoldesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static MultiTypedResultKey<$PartesTable, List<Parte>> _partesRefsTable(
-    _$Database db,
+    _$AppDatabase db,
   ) => MultiTypedResultKey.fromTable(
     db.partes,
     aliasName: 'moldes__id__partes__molde',
@@ -1784,7 +1788,8 @@ final class $$MoldesTableReferences
   }
 }
 
-class $$MoldesTableFilterComposer extends Composer<_$Database, $MoldesTable> {
+class $$MoldesTableFilterComposer
+    extends Composer<_$AppDatabase, $MoldesTable> {
   $$MoldesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -1849,7 +1854,8 @@ class $$MoldesTableFilterComposer extends Composer<_$Database, $MoldesTable> {
   }
 }
 
-class $$MoldesTableOrderingComposer extends Composer<_$Database, $MoldesTable> {
+class $$MoldesTableOrderingComposer
+    extends Composer<_$AppDatabase, $MoldesTable> {
   $$MoldesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -1889,7 +1895,7 @@ class $$MoldesTableOrderingComposer extends Composer<_$Database, $MoldesTable> {
 }
 
 class $$MoldesTableAnnotationComposer
-    extends Composer<_$Database, $MoldesTable> {
+    extends Composer<_$AppDatabase, $MoldesTable> {
   $$MoldesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -1949,7 +1955,7 @@ class $$MoldesTableAnnotationComposer
 class $$MoldesTableTableManager
     extends
         RootTableManager<
-          _$Database,
+          _$AppDatabase,
           $MoldesTable,
           Molde,
           $$MoldesTableFilterComposer,
@@ -1961,7 +1967,7 @@ class $$MoldesTableTableManager
           Molde,
           PrefetchHooks Function({bool partesRefs})
         > {
-  $$MoldesTableTableManager(_$Database db, $MoldesTable table)
+  $$MoldesTableTableManager(_$AppDatabase db, $MoldesTable table)
     : super(
         TableManagerState(
           db: db,
@@ -2046,7 +2052,7 @@ class $$MoldesTableTableManager
 
 typedef $$MoldesTableProcessedTableManager =
     ProcessedTableManager<
-      _$Database,
+      _$AppDatabase,
       $MoldesTable,
       Molde,
       $$MoldesTableFilterComposer,
@@ -2074,10 +2080,10 @@ typedef $$PartesTableUpdateCompanionBuilder = PartesCompanion Function({
 });
 
 final class $$PartesTableReferences
-    extends BaseReferences<_$Database, $PartesTable, Parte> {
+    extends BaseReferences<_$AppDatabase, $PartesTable, Parte> {
   $$PartesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $MoldesTable _moldeTable(_$Database db) =>
+  static $MoldesTable _moldeTable(_$AppDatabase db) =>
       db.moldes.createAlias('partes__molde__moldes__id');
 
   $$MoldesTableProcessedTableManager get molde {
@@ -2095,7 +2101,7 @@ final class $$PartesTableReferences
   }
 
   static MultiTypedResultKey<$PassosTable, List<Passo>> _passosRefsTable(
-    _$Database db,
+    _$AppDatabase db,
   ) => MultiTypedResultKey.fromTable(
     db.passos,
     aliasName: 'partes__id__passos__parte',
@@ -2114,7 +2120,8 @@ final class $$PartesTableReferences
   }
 }
 
-class $$PartesTableFilterComposer extends Composer<_$Database, $PartesTable> {
+class $$PartesTableFilterComposer
+    extends Composer<_$AppDatabase, $PartesTable> {
   $$PartesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -2191,7 +2198,8 @@ class $$PartesTableFilterComposer extends Composer<_$Database, $PartesTable> {
   }
 }
 
-class $$PartesTableOrderingComposer extends Composer<_$Database, $PartesTable> {
+class $$PartesTableOrderingComposer
+    extends Composer<_$AppDatabase, $PartesTable> {
   $$PartesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -2244,7 +2252,7 @@ class $$PartesTableOrderingComposer extends Composer<_$Database, $PartesTable> {
 }
 
 class $$PartesTableAnnotationComposer
-    extends Composer<_$Database, $PartesTable> {
+    extends Composer<_$AppDatabase, $PartesTable> {
   $$PartesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -2318,7 +2326,7 @@ class $$PartesTableAnnotationComposer
 class $$PartesTableTableManager
     extends
         RootTableManager<
-          _$Database,
+          _$AppDatabase,
           $PartesTable,
           Parte,
           $$PartesTableFilterComposer,
@@ -2330,7 +2338,7 @@ class $$PartesTableTableManager
           Parte,
           PrefetchHooks Function({bool molde, bool passosRefs})
         > {
-  $$PartesTableTableManager(_$Database db, $PartesTable table)
+  $$PartesTableTableManager(_$AppDatabase db, $PartesTable table)
     : super(
         TableManagerState(
           db: db,
@@ -2441,7 +2449,7 @@ class $$PartesTableTableManager
 
 typedef $$PartesTableProcessedTableManager =
     ProcessedTableManager<
-      _$Database,
+      _$AppDatabase,
       $PartesTable,
       Parte,
       $$PartesTableFilterComposer,
@@ -2471,10 +2479,10 @@ typedef $$PassosTableUpdateCompanionBuilder = PassosCompanion Function({
 });
 
 final class $$PassosTableReferences
-    extends BaseReferences<_$Database, $PassosTable, Passo> {
+    extends BaseReferences<_$AppDatabase, $PassosTable, Passo> {
   $$PassosTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $PartesTable _parteTable(_$Database db) =>
+  static $PartesTable _parteTable(_$AppDatabase db) =>
       db.partes.createAlias('passos__parte__partes__id');
 
   $$PartesTableProcessedTableManager get parte {
@@ -2492,7 +2500,8 @@ final class $$PassosTableReferences
   }
 }
 
-class $$PassosTableFilterComposer extends Composer<_$Database, $PassosTable> {
+class $$PassosTableFilterComposer
+    extends Composer<_$AppDatabase, $PassosTable> {
   $$PassosTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -2549,7 +2558,8 @@ class $$PassosTableFilterComposer extends Composer<_$Database, $PassosTable> {
   }
 }
 
-class $$PassosTableOrderingComposer extends Composer<_$Database, $PassosTable> {
+class $$PassosTableOrderingComposer
+    extends Composer<_$AppDatabase, $PassosTable> {
   $$PassosTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -2607,7 +2617,7 @@ class $$PassosTableOrderingComposer extends Composer<_$Database, $PassosTable> {
 }
 
 class $$PassosTableAnnotationComposer
-    extends Composer<_$Database, $PassosTable> {
+    extends Composer<_$AppDatabase, $PassosTable> {
   $$PassosTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -2659,7 +2669,7 @@ class $$PassosTableAnnotationComposer
 class $$PassosTableTableManager
     extends
         RootTableManager<
-          _$Database,
+          _$AppDatabase,
           $PassosTable,
           Passo,
           $$PassosTableFilterComposer,
@@ -2671,7 +2681,7 @@ class $$PassosTableTableManager
           Passo,
           PrefetchHooks Function({bool parte})
         > {
-  $$PassosTableTableManager(_$Database db, $PassosTable table)
+  $$PassosTableTableManager(_$AppDatabase db, $PassosTable table)
     : super(
         TableManagerState(
           db: db,
@@ -2768,7 +2778,7 @@ class $$PassosTableTableManager
 
 typedef $$PassosTableProcessedTableManager =
     ProcessedTableManager<
-      _$Database,
+      _$AppDatabase,
       $PassosTable,
       Passo,
       $$PassosTableFilterComposer,
@@ -2781,9 +2791,9 @@ typedef $$PassosTableProcessedTableManager =
       PrefetchHooks Function({bool parte})
     >;
 
-class $DatabaseManager {
-  final _$Database _db;
-  $DatabaseManager(this._db);
+class $AppDatabaseManager {
+  final _$AppDatabase _db;
+  $AppDatabaseManager(this._db);
   $$TabelasDeMedidasTableTableManager get tabelasDeMedidas =>
       $$TabelasDeMedidasTableTableManager(_db, _db.tabelasDeMedidas);
   $$MoldesTableTableManager get moldes =>
