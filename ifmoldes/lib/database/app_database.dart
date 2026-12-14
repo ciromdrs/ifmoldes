@@ -101,7 +101,7 @@ class Database extends _$Database {
         }
 
         for (final molde in moldesExemplo) {
-          final entry = MoldesCompanion(
+          final moldeEntry = MoldesCompanion(
             modelo:        Value(molde.modelo),
             modelista:     Value(molde.modelista),
             referencia:    Value(molde.referencia),
@@ -109,7 +109,18 @@ class Database extends _$Database {
             medidasPadrao: Value(molde.tabelaPadrao),
           );
 
-          await into(moldes).insert(entry);
+          int moldeId = await into(moldes).insert(moldeEntry);
+
+          for (final parte in molde.partes) {
+            final parteEntry = PartesCompanion(
+              nome: Value(parte.nome),
+              quantidadeCortes: Value(parte.quantidade),
+              imagem: Value(parte.imagem),
+              molde: Value(moldeId),
+            );
+
+            await into(partes).insert(parteEntry);
+          }
         }
       }
     );
