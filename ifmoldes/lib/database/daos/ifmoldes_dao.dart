@@ -3,6 +3,7 @@ import 'package:ifmoldes/database/app_database.dart';
 
 part 'ifmoldes_dao.g.dart';
 
+/// Classe para utilização do DAO (Data Access Object)
 @DriftAccessor(tables: [TabelasDeMedidas, Moldes, Partes, Passos])
 class DataAccessor extends DatabaseAccessor<Database> with _$DataAccessorMixin {
   DataAccessor(super.db);
