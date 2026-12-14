@@ -119,7 +119,19 @@ class Database extends _$Database {
               molde: Value(moldeId),
             );
 
-            await into(partes).insert(parteEntry);
+            int parteId = await into(partes).insert(parteEntry);
+
+            for (final passo in parte.passos) {
+              final passoEntry = PassosCompanion(
+                descricao: Value(passo.descricao),
+                medida: Value(passo.medida ?? ''),
+                divisor: Value(passo.divisor),
+                incremento: Value(passo.incremento),
+                parte: Value(parteId),
+              );
+
+              await into(passos).insert(passoEntry);
+            }
           }
         }
       }
