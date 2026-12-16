@@ -1,4 +1,4 @@
-import 'package:ifmoldes/database/app_database.dart';
+import 'package:ifmoldes/data/database/app_database.dart';
 import 'package:ifmoldes/medidas.dart';
 
 final List<TabelaDeMedidasModel> tabelaModelsExemplo = [

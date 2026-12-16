@@ -1,5 +1,5 @@
-import 'package:ifmoldes/database/app_database.dart';
-import 'package:ifmoldes/database/daos/ifmoldes_dao.dart';
+import 'package:ifmoldes/data/database/app_database.dart';
+import 'package:ifmoldes/data/database/daos/ifmoldes_dao.dart';
 
 /// Repositório que concentra métodos de operação no banco de dados implementadas no DAO
 class DataRepository {

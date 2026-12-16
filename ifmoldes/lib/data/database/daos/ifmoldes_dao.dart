@@ -1,5 +1,5 @@
 import 'package:drift/drift.dart';
-import 'package:ifmoldes/database/app_database.dart';
+import 'package:ifmoldes/data/database/app_database.dart';
 
 part 'ifmoldes_dao.g.dart';
 

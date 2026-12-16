@@ -1,9 +1,9 @@
 import 'package:ifmoldes/medidas.dart';
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
-import 'package:ifmoldes/database/daos/ifmoldes_dao.dart';
+import 'package:ifmoldes/data/database/daos/ifmoldes_dao.dart';
 import 'package:ifmoldes/medidas.dart';
-import 'package:ifmoldes/data/moldes.dart';
+import 'package:ifmoldes/example/moldes.dart';
 import 'dart:convert';
 
 part 'app_database.g.dart';

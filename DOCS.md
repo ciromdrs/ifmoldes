@@ -1,25 +1,65 @@
-1. Arquitetura e Estrutura de Pastas
+## 1. Arquitetura e Estrutura de Pastas
 Organizamos o código dividindo a inicialização da aplicação e as telas em arquivos isolados (lib/screens/), garantindo facilidade para manutenção e expansão modular:
 
-lib/main.dart
+```
+ifmoldes/
+├── ifmoldes/
+│   ├── lib/
+│   │   ├── components/
+│   │   |   └── pattern_card.dart
+│   │   ├── example/
+│   │   |   └── moldes.dart
+│   │   ├── data/
+│   │   |   ├── database/
+|   |   |   |   ├── app_database.dart
+|   |   |   |   ├── app_database.g.dart
+|   |   |   |   └── daos/
+|   |   |   |       ├── ifmoldes_dao.dart
+|   |   |   |       └── ifmoldes_dao.g.dart
+│   │   |   └── repositories/
+|   |   |   |   └── ifmoldes_repository.dart
+│   │   ├── screens/
+│   │   |   └── home_screen.dart
+|   ├── assets/
+|   |   ├── icons/
+|   |   └── logo.png
+|   ├── android/
+|   ├── macos/
+|   ├── windows/
+|   ├── ...
+|   ├── .gitignore
+|   ├── build.yaml
+|   └── pubspec.yaml
+├── .gitignore
+├── DOCS.md
+├── LICENSE
+├── PRIVACY_POLICY.md
+└── README.md
+```
 
-lib/screens/home_screen.dart
+### Descrição dos diretórios
+`ifmoldes/ifmoldes/lib/`: armazena o cósigo principal do projeto; todos os arquivos .dart do projeto devem estar dentro deste diretório, e todos os seus arquivos possuem esta extensão
 
-lib/screens/pattern_screen.dart
+`ifmoldes/ifmoldes/lib/components/`: armazena os arquivos responsáveis pela criação de componentes reutilizáveis, usados para evitar repetição de código
 
-2. Sistema de Design e Temas (main.dart)
+`ifmoldes/ifmoldes/lib/example/data/`: guarda os arquivos referentes à conexão com o banco de dados
+
+`ifmoldes/ifmoldes/lib/example/screens/`: guarda os arquivos responsáveis pela criação dos widgets de tela
+
+`ifmoldes/ifmoldes/assets/`: responsável por guardar os ativos da aplicação (imagens, SVGs, etc.)
+
+>As pastas android, web, macos etc. referem-se ao funcionamento do Flutter nas diferentes plataformas
+
+## 2. Consultas no banco de dados
+A conexão com o banco de dados foi feita com a biblioteca Drift ([acesse a documentação aqui](https://drift.simonbinder.eu/)), que utiliza o mecanismo de DAO (Data Access Object).
+
+O DAO funciona com base na implementação de classes que concentram métodos que realizam comandos no banco de dados, como `SELECT`, `INSERT` e `UPDATE`.
+
+## 3. Sistema de Design e Temas (main.dart)
 
 Material 3: Habilitado globalmente.
 
-Paleta de Cores: Definida com tom sobre tom pastel.
-
-Fundo principal da aplicação: #F3F6EC (verde/nude suave).
-
-Elementos de destaque e cartões: #EBB2C3 e #F3B4C2 (rosa pastel).
-
-AppBars: #FFFFFF (branco sólido para contraste limpo).
-
-3. Home e Navegação (home_screen.dart)
+## 4. Home e Navegação (home_screen.dart)
 
 Header / AppBar: Customizada via PreferredSize para acomodar o menu hambúrguer (Drawer), campo de busca (TextField) e botão de filtros em uma barra integrada.
 
@@ -29,7 +69,7 @@ Feedback Visual: Implementado o componente interno _AnimatedCategoryCard usando 
 
 Roteamento: Configurado o Navigator.push no evento onTap dos cards para transição direta até a tela de edição, injetando dinamicamente o título da categoria selecionada.
 
-4. Tela de Entrada de Medidas (pattern_screen.dart)
+## 5. Tela de Entrada de Medidas (pattern_screen.dart)
 
 Estrutura Visual: Projetada para ser totalmente genérica e desacoplada de regras de negócio específicas por enquanto.
 

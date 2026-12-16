@@ -4,11 +4,11 @@ import 'package:drift_flutter/drift_flutter.dart';
 import 'package:drift/drift.dart';
 
 import 'package:ifmoldes/components/pattern_card.dart';
-import 'package:ifmoldes/data/medidas.dart';
-import 'package:ifmoldes/data/moldes.dart';
-import 'package:ifmoldes/database/app_database.dart';
-import 'package:ifmoldes/database/daos/ifmoldes_dao.dart';
-import 'package:ifmoldes/repositories/ifmoldes_repository.dart';
+import 'package:ifmoldes/example/medidas.dart';
+import 'package:ifmoldes/example/moldes.dart';
+import 'package:ifmoldes/data/database/app_database.dart';
+import 'package:ifmoldes/data/database/daos/ifmoldes_dao.dart';
+import 'package:ifmoldes/data/repositories/ifmoldes_repository.dart';
 import 'package:ifmoldes/screens/medida_screen.dart';
 import 'package:ifmoldes/screens/pattern_screen.dart';
 import 'package:ifmoldes/screens/sobre_screen.dart';
