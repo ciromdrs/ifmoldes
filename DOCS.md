@@ -55,19 +55,21 @@ A conexão com o banco de dados foi feita com a biblioteca Drift ([acesse a docu
 
 O DAO funciona com base na implementação de classes que concentram métodos que realizam comandos no banco de dados, como `SELECT`, `INSERT` e `UPDATE`.
 
+Um conjunto de moldes padrão é inserido automaticamente no banco de dados.
+
 ## 3. Sistema de Design e Temas (main.dart)
 
 Material 3: Habilitado globalmente.
 
 ## 4. Home e Navegação (home_screen.dart)
 
-Header / AppBar: Customizada via PreferredSize para acomodar o menu hambúrguer (Drawer), campo de busca (TextField) e botão de filtros em uma barra integrada.
+**Header / AppBar**: Customizada via PreferredSize; acomoda a logo, botão para página de "sobre" e barra de pesquisa.
 
-Grid Dinâmico (GridView.builder): Renderiza as categorias de moldes (Camiseta, Calça, Saia, Vestido, Short).
+**Grid Dinâmico (GridView.builder)**: Renderiza as categorias de moldes (Camiseta, Calça, Saia, Vestido, Short).
 
-Feedback Visual: Implementado o componente interno _AnimatedCategoryCard usando AnimatedScale, que aplica um efeito de compressão (micro-escala de 0.95) durante o evento de clique.
+**Feedback Visual**: Implementado o componente interno _AnimatedCategoryCard usando AnimatedScale, que aplica um efeito de compressão (micro-escala de 0.95) durante o evento de clique.
 
-Roteamento: Configurado o Navigator.push no evento onTap dos cards para transição direta até a tela de edição, injetando dinamicamente o título da categoria selecionada.
+**Alternância**: métodos `conteudoTelaMoldes()` e `conteudoTelaMedidas()` que retornam records (`body`, `fab`), usados para reconstruir a página a cada vez que um link de navegação é acionado na barra inferior (`navigationBar`)
 
 ## 5. Tela de Entrada de Medidas (pattern_screen.dart)
 
