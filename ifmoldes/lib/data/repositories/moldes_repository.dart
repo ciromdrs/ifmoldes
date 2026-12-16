@@ -1,11 +1,11 @@
 import 'package:ifmoldes/data/database/app_database.dart';
-import 'package:ifmoldes/data/database/daos/ifmoldes_dao.dart';
+import 'package:ifmoldes/data/database/daos/moldes_dao.dart';
 
 /// Repositório que concentra métodos de operação no banco de dados implementadas no DAO
-class DataRepository {
-  final IFMoldesDAO _dao;
+class MoldesRepository {
+  final MoldesDAO _dao;
 
-  DataRepository(this._dao);
+  MoldesRepository(this._dao);
 
   Future<List<Molde>> obterMoldes() {
     return _dao.obterMoldes();

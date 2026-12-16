@@ -1,25 +1,18 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'ifmoldes_dao.dart';
+part of 'moldes_dao.dart';
 
 // ignore_for_file: type=lint
-mixin _$IFMoldesDAOMixin on DatabaseAccessor<AppDatabase> {
-  $TabelasDeMedidasTable get tabelasDeMedidas =>
-      attachedDatabase.tabelasDeMedidas;
+mixin _$MoldesDAOMixin on DatabaseAccessor<AppDatabase> {
   $MoldesTable get moldes => attachedDatabase.moldes;
   $PartesTable get partes => attachedDatabase.partes;
   $PassosTable get passos => attachedDatabase.passos;
-  IFMoldesDAOManager get managers => IFMoldesDAOManager(this);
+  MoldesDAOManager get managers => MoldesDAOManager(this);
 }
 
-class IFMoldesDAOManager {
-  final _$IFMoldesDAOMixin _db;
-  IFMoldesDAOManager(this._db);
-  $$TabelasDeMedidasTableTableManager get tabelasDeMedidas =>
-      $$TabelasDeMedidasTableTableManager(
-        _db.attachedDatabase,
-        _db.tabelasDeMedidas,
-      );
+class MoldesDAOManager {
+  final _$MoldesDAOMixin _db;
+  MoldesDAOManager(this._db);
   $$MoldesTableTableManager get moldes =>
       $$MoldesTableTableManager(_db.attachedDatabase, _db.moldes);
   $$PartesTableTableManager get partes =>

@@ -1520,7 +1520,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $MoldesTable moldes = $MoldesTable(this);
   late final $PartesTable partes = $PartesTable(this);
   late final $PassosTable passos = $PassosTable(this);
-  late final IFMoldesDAO iFMoldesDAO = IFMoldesDAO(this as AppDatabase);
+  late final MoldesDAO moldesDAO = MoldesDAO(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();

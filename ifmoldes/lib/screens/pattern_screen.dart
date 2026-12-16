@@ -5,11 +5,11 @@ import 'package:ifmoldes/components/back_bar.dart';
 import 'package:ifmoldes/components/parte_molde.dart';
 
 import 'package:ifmoldes/data/database/app_database.dart';
-import 'package:ifmoldes/data/repositories/ifmoldes_repository.dart';
+import 'package:ifmoldes/data/repositories/moldes_repository.dart';
 
 class PatternScreen extends StatefulWidget {
   final Molde molde;
-  final DataRepository repository;
+  final MoldesRepository repository;
 
   const PatternScreen(this.molde, this.repository, {super.key});
 
@@ -21,7 +21,7 @@ class PatternScreenState extends State<PatternScreen> {
   final Map<String, TextEditingController> controllers = {};
   late Molde molde;
   final List<Map<String, dynamic>> partes = [];
-  late DataRepository repository;
+  late MoldesRepository repository;
 
   @override
   initState() {

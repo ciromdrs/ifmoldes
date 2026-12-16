@@ -1,12 +1,12 @@
 import 'package:drift/drift.dart';
 import 'package:ifmoldes/data/database/app_database.dart';
 
-part 'ifmoldes_dao.g.dart';
+part 'moldes_dao.g.dart';
 
 /// Classe para utilização do DAO (Data Access Object)
-@DriftAccessor(tables: [TabelasDeMedidas, Moldes, Partes, Passos])
-class IFMoldesDAO extends DatabaseAccessor<AppDatabase> with _$IFMoldesDAOMixin {
-  IFMoldesDAO(super.db);
+@DriftAccessor(tables: [Moldes, Partes, Passos])
+class MoldesDAO extends DatabaseAccessor<AppDatabase> with _$MoldesDAOMixin {
+  MoldesDAO(super.db);
 
   Future<List<Molde>> obterMoldes() async {
     return (select(moldes)).get();

@@ -1,7 +1,7 @@
 import 'package:ifmoldes/medidas.dart';
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
-import 'package:ifmoldes/data/database/daos/ifmoldes_dao.dart';
+import 'package:ifmoldes/data/database/daos/moldes_dao.dart';
 import 'package:ifmoldes/medidas.dart';
 import 'package:ifmoldes/example/moldes.dart';
 import 'dart:convert';
@@ -96,7 +96,7 @@ class Passos extends Table {
 }
 
 /// Classe para instanciação do banco de dados
-@DriftDatabase(tables: [TabelasDeMedidas, Moldes, Partes, Passos], daos: [IFMoldesDAO])
+@DriftDatabase(tables: [TabelasDeMedidas, Moldes, Partes, Passos], daos: [MoldesDAO])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 

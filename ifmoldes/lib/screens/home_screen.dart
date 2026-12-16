@@ -7,8 +7,8 @@ import 'package:ifmoldes/components/pattern_card.dart';
 import 'package:ifmoldes/example/medidas.dart';
 import 'package:ifmoldes/example/moldes.dart';
 import 'package:ifmoldes/data/database/app_database.dart';
-import 'package:ifmoldes/data/database/daos/ifmoldes_dao.dart';
-import 'package:ifmoldes/data/repositories/ifmoldes_repository.dart';
+import 'package:ifmoldes/data/database/daos/moldes_dao.dart';
+import 'package:ifmoldes/data/repositories/moldes_repository.dart';
 import 'package:ifmoldes/screens/medida_screen.dart';
 import 'package:ifmoldes/screens/pattern_screen.dart';
 import 'package:ifmoldes/screens/sobre_screen.dart';
@@ -27,7 +27,7 @@ class _HomeScreenState extends State<HomeScreen> {
     sqlite3Wasm: Uri.parse('sqlite3.wasm'),
     driftWorker: Uri.parse('drift_worker.js')
   )));
-  late DataRepository repository;
+  late MoldesRepository moldesRepository;
 
   int navbarIndex = 0;
   final List<Molde> moldes = [];
@@ -37,7 +37,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   initState() {
     super.initState();
-    repository = DataRepository(db.iFMoldesDAO);
+    moldesRepository = MoldesRepository(db.moldesDAO);
 
     // Inserir os moldes de moldesExemplo no banco de dados
     // inserirMoldesExemplo()
@@ -60,7 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
   // }
 
   Future<void> obterMoldes() async {
-    final List<Molde> moldesObtidos = await repository.obterMoldes();
+    final List<Molde> moldesObtidos = await moldesRepository.obterMoldes();
 
     if (!mounted) {
       return;
@@ -146,7 +146,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final GridMoldes gridMoldes = GridMoldes(
       moldes: moldes,
       query: searchBarQuery,
-      repository: repository
+      repository: moldesRepository
     );
     return (body: gridMoldes, fab: null);
   }
@@ -203,7 +203,7 @@ class _HomeScreenState extends State<HomeScreen> {
 class GridMoldes extends StatelessWidget {
   final List<Molde> moldes;
   final String query;
-  final DataRepository repository;
+  final MoldesRepository repository;
 
   const new({super.key, required this.moldes, required this.query, required this.repository});
 

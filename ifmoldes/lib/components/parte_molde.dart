@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ifmoldes/medidas.dart';
 import 'package:ifmoldes/data/database/app_database.dart';
-import 'package:ifmoldes/data/repositories/ifmoldes_repository.dart';
+import 'package:ifmoldes/data/repositories/moldes_repository.dart';
 
 class ParteWidget extends StatefulWidget {
   final Parte parte;
@@ -10,7 +10,7 @@ class ParteWidget extends StatefulWidget {
 
   final Map<String, TextEditingController> controllers;
 
-  final DataRepository repository;
+  final MoldesRepository repository;
 
   final List<Passo> passos;
 
@@ -31,7 +31,7 @@ class _ParteWidgetState extends State<ParteWidget> {
   late Parte parte;
   late TabelaDeMedidas tabelaDeMedidas;
   late Map<String, TextEditingController> controllers;
-  late DataRepository repository;
+  late MoldesRepository repository;
   late List<Passo> passos;
 
   @override
