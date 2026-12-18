@@ -1,6 +1,48 @@
 ## Tecnologias utilizadas
 Utilizamos a linguagem de programação Dart juntamente com o framework Flutter, utilizado com o módulo `flutter/material.dart`.
 
+## Entidades
+### TabelasDeMedidas
+Representam tabelas que armazenam valores correspondentes a medidas em pares  chave-valor
+##### Colunas:
+- id INT
+- get nome STRING(80)
+- dataCriacao DATETIME
+- ultimaModificacao DATETIME
+- tabela TabelaDeMedidas
+>A coluna `dataCriacao` é configurada para receber a data e hora atuais como valor padrão
+
+>`TabelaDeMedidas` é uma `extension type` de `Map<String, double>` definida em `ifmoldes/ifmoldes/lib/medidas.dart`
+
+### Moldes
+Representam a modelagem de uma peça de roupa; as modelagens são divididas em partes com passo-a-passo e representações visuais
+##### Colunas:
+- id INT
+- modelo STRING(80)
+- modelista STRING(80)
+- referencia STRING(12)
+- imagem STRING
+- medidasPadrao TabelaDeMedidas
+
+### Partes
+Representam as partes das modelagens
+##### Colunas:
+- id INT
+- nome STRING(80)
+- quantidade_cortes INT,
+- imagem STRING,
+- molde INT
+
+### Passos
+Representam os passos que formam o passo-a-passo de cada parte de modelagem
+##### Colunas:
+- id INT
+- descricao TEXT
+- medida INT
+- divisor FLOAT
+- incremento FLOAT
+- parte INT
+
 ## Arquitetura e Estrutura de Pastas
 Organizamos o código dividindo a inicialização da aplicação e as telas em arquivos isolados (lib/screens/), garantindo facilidade para manutenção e expansão modular:
 
