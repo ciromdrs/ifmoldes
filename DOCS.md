@@ -1,4 +1,7 @@
-## 1. Arquitetura e Estrutura de Pastas
+## Tecnologias utilizadas
+Utilizamos a linguagem de programação Dart juntamente com o framework Flutter, utilizado com o módulo `flutter/material.dart`.
+
+## Arquitetura e Estrutura de Pastas
 Organizamos o código dividindo a inicialização da aplicação e as telas em arquivos isolados (lib/screens/), garantindo facilidade para manutenção e expansão modular:
 
 ```
@@ -38,7 +41,11 @@ ifmoldes/
 ```
 
 ### Descrição dos diretórios
-`ifmoldes/ifmoldes/lib/`: armazena o cósigo principal do projeto; todos os arquivos .dart do projeto devem estar dentro deste diretório, e todos os seus arquivos possuem esta extensão
+`ifmoldes/`: raiz do projeto
+
+`ifmoldes/ifmoldes/`: diretório principal do projeto; acomoda os arquivos de código, ativos e configurações
+
+`ifmoldes/ifmoldes/lib/`: armazena o código principal do projeto; todos os arquivos .dart do projeto devem estar dentro deste diretório, e todos os seus arquivos possuem esta extensão
 
 `ifmoldes/ifmoldes/lib/components/`: armazena os arquivos responsáveis pela criação de componentes reutilizáveis, usados para evitar repetição de código
 
@@ -50,7 +57,7 @@ ifmoldes/
 
 >As pastas android, web, macos etc. referem-se ao funcionamento do Flutter nas diferentes plataformas
 
-## 2. Consultas no banco de dados
+## Consultas no banco de dados
 A conexão com o banco de dados foi feita com a biblioteca Drift ([acesse a documentação aqui](https://drift.simonbinder.eu/)), que utiliza o mecanismo de DAO (Data Access Object).
 
 O DAO funciona com base na implementação de classes que concentram métodos que realizam comandos no banco de dados, como `SELECT`, `INSERT` e `UPDATE`.
@@ -61,7 +68,7 @@ Um conjunto de moldes padrão é inserido automaticamente no banco de dados.
 
 Material 3: Habilitado globalmente.
 
-## 4. Home e Navegação (home_screen.dart)
+## Home e Navegação (home_screen.dart)
 
 **Header / AppBar**: Customizada via PreferredSize; acomoda a logo, botão para página de "sobre" e barra de pesquisa.
 
@@ -71,7 +78,7 @@ Material 3: Habilitado globalmente.
 
 **Alternância**: métodos `conteudoTelaMoldes()` e `conteudoTelaMedidas()` que retornam records (`body`, `fab`), usados para reconstruir a página a cada vez que um link de navegação é acionado na barra inferior (`navigationBar`)
 
-## 5. Tela de Entrada de Medidas (pattern_screen.dart)
+## Tela de Entrada de Medidas (pattern_screen.dart)
 
 Estrutura Visual: Projetada para ser totalmente genérica e desacoplada de regras de negócio específicas por enquanto.
 
