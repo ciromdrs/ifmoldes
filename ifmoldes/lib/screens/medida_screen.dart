@@ -1,14 +1,17 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:drift/drift.dart' hide Column;
 
 import 'package:ifmoldes/components/back_bar.dart';
 import 'package:ifmoldes/data/database/app_database.dart';
 import 'package:ifmoldes/medidas.dart';
+import 'package:ifmoldes/data/repositories/medidas_repository.dart';
 
 class MedidaScreen extends StatefulWidget {
   final List<TabelaDeMedidasModel> medidaModels;
   final TabelaDeMedidasModel? editModel;
+  final MedidasRepository repository;
 
-  const MedidaScreen({super.key, required this.medidaModels, this.editModel});
+  const MedidaScreen({super.key, required this.medidaModels, this.editModel, required this.repository});
 
   @override
   State<MedidaScreen> createState() => _MedidaScreenState();
@@ -22,12 +25,14 @@ class _MedidaScreenState extends State<MedidaScreen> {
   String title = 'Criar nova medida';
   late List<TabelaDeMedidasModel> medidaModels;
   late TabelaDeMedidasModel? editModel;
+  late MedidasRepository repository;
 
   @override
   initState() {
     super.initState();
     medidaModels = widget.medidaModels;
     editModel = widget.editModel;
+    repository = widget.repository;
 
     for (final String medida in listaDeMedidas) {
       final TextEditingController controller = TextEditingController();
@@ -56,15 +61,14 @@ class _MedidaScreenState extends State<MedidaScreen> {
       }
     }
 
-    TabelaDeMedidasModel tabelaModel = TabelaDeMedidasModel(
-      nome: nomeController.text,
-      tabela: tabela,
-      dataCriacao: DateTime.now(),
-      ultimaModificacao: DateTime.now(),
+    TabelasDeMedidasCompanion entry = TabelasDeMedidasCompanion(
+      nome: Value(nomeController.text),
+      tabela: Value(tabela),
+      ultimaModificacao: Value(DateTime.now()),
     );
 
     setState(() {
-      medidaModels.add(tabelaModel);
+      repository.insertMedida(entry);
     });
   }
 

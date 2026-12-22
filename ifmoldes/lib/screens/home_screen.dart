@@ -9,6 +9,7 @@ import 'package:ifmoldes/example/moldes.dart';
 import 'package:ifmoldes/data/database/app_database.dart';
 import 'package:ifmoldes/data/database/daos/moldes_dao.dart';
 import 'package:ifmoldes/data/repositories/moldes_repository.dart';
+import 'package:ifmoldes/data/repositories/medidas_repository.dart';
 import 'package:ifmoldes/screens/medida_screen.dart';
 import 'package:ifmoldes/screens/pattern_screen.dart';
 import 'package:ifmoldes/screens/sobre_screen.dart';
@@ -28,6 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
     driftWorker: Uri.parse('drift_worker.js')
   )));
   late MoldesRepository moldesRepository;
+  late MedidasRepository medidasRepository;
 
   int navbarIndex = 0;
   final List<Molde> moldes = [];
@@ -38,6 +40,7 @@ class _HomeScreenState extends State<HomeScreen> {
   initState() {
     super.initState();
     moldesRepository = MoldesRepository(db.moldesDAO);
+    medidasRepository = MedidasRepository(db.tabelaDeMedidasDao);
 
     // Inserir os moldes de moldesExemplo no banco de dados
     // inserirMoldesExemplo()
@@ -158,6 +161,7 @@ class _HomeScreenState extends State<HomeScreen> {
       body: TabelaDeMedidasModelListView(
         tabelas: tabelaModelsExemplo,
         query: searchBarQuery,
+        repository: medidasRepository
       ),
       fab: FloatingActionButton(
         tooltip: 'Registrar medida',
@@ -166,7 +170,7 @@ class _HomeScreenState extends State<HomeScreen> {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => MedidaScreen(medidaModels: medidas),
+              builder: (context) => MedidaScreen(medidaModels: medidas, repository: medidasRepository),
             ),
           );
         },
@@ -268,8 +272,9 @@ const appTitleWidget = Row(
 class TabelaDeMedidasModelListView extends StatelessWidget {
   final List<TabelaDeMedidasModel> tabelas;
   final String query;
+  final MedidasRepository repository;
 
-  const new({super.key, required this.tabelas, required this.query});
+  const new({super.key, required this.tabelas, required this.query, required this.repository});
 
   @override
   Widget build(BuildContext context) {
@@ -294,6 +299,7 @@ class TabelaDeMedidasModelListView extends StatelessWidget {
                     builder: (context) => MedidaScreen(
                       medidaModels: [] /*medidasBase*/,
                       editModel: t,
+                      repository: repository
                     ),
                   ),
                 );
