@@ -30,6 +30,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  material_ui:
   diacritic: ^0.1.6
   drift: ^2.32.0
   drift_flutter: ^0.3.1

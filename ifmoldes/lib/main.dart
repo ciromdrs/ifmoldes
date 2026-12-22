@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ifmoldes/screens/home_screen.dart'; // Import com o caminho da pasta screens
 
 void main() async {
